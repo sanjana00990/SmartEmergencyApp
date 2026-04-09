@@ -83,6 +83,11 @@
     <string name="desc_shake_trigger">Shake phone rapidly to trigger SOS</string>
     <string name="edit_contact">Edit</string>
     <string name="emergency_triggered">🚨 Emergency Triggered</string>
+    <string name="gcm_defaultSenderId" translatable="false">454579235425</string>
+    <string name="google_api_key" translatable="false">AIzaSyB7elVKE20tpDDLTi62zRj0PB-O-uice54</string>
+    <string name="google_app_id" translatable="false">1:454579235425:android:746a6226401e30b38e9820</string>
+    <string name="google_crash_reporting_api_key" translatable="false">AIzaSyB7elVKE20tpDDLTi62zRj0PB-O-uice54</string>
+    <string name="google_storage_bucket" translatable="false">smartemergencyapp-c3b80.firebasestorage.app</string>
     <string name="hint_contact_name">Full Name</string>
     <string name="hint_emergency_message">Custom emergency message…</string>
     <string name="hint_idle_minutes">Minutes</string>
@@ -111,6 +116,7 @@
     <string name="placeholder_coord">— —</string>
     <string name="placeholder_location">Fetching location…</string>
     <string name="placeholder_time">— : — : —</string>
+    <string name="project_id" translatable="false">smartemergencyapp-c3b80</string>
     <string name="save">Save</string>
     <string name="section_battery">Battery &amp; Performance</string>
     <string name="section_detection">Detection Settings</string>

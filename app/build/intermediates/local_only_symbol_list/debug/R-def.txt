@@ -197,6 +197,11 @@ string desc_power_trigger
 string desc_shake_trigger
 string edit_contact
 string emergency_triggered
+string gcm_defaultSenderId
+string google_api_key
+string google_app_id
+string google_crash_reporting_api_key
+string google_storage_bucket
 string hint_contact_name
 string hint_emergency_message
 string hint_idle_minutes
@@ -225,6 +230,7 @@ string placeholder_accuracy
 string placeholder_coord
 string placeholder_location
 string placeholder_time
+string project_id
 string save
 string section_battery
 string section_detection

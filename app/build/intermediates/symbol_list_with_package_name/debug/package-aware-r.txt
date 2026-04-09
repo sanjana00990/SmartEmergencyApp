@@ -3986,6 +3986,7 @@ menu bottom_nav_menu
 mipmap ic_launcher
 mipmap ic_launcher_round
 plurals mtrl_badge_content_description
+raw firebase_common_keep
 string abc_action_bar_home_description
 string abc_action_bar_up_description
 string abc_action_menu_overflow_description
@@ -4077,6 +4078,11 @@ string error_icon_content_description
 string exposed_dropdown_menu_content_description
 string fab_transformation_scrim_behavior
 string fab_transformation_sheet_behavior
+string gcm_defaultSenderId
+string google_api_key
+string google_app_id
+string google_crash_reporting_api_key
+string google_storage_bucket
 string hide_bottom_view_on_scroll_behavior
 string hint_contact_name
 string hint_emergency_message
@@ -4213,6 +4219,7 @@ string placeholder_accuracy
 string placeholder_coord
 string placeholder_location
 string placeholder_time
+string project_id
 string save
 string search_menu_title
 string searchbar_scrolling_view_behavior

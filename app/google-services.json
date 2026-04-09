@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "454579235425",
+    "project_id": "smartemergencyapp-c3b80",
+    "storage_bucket": "smartemergencyapp-c3b80.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:454579235425:android:746a6226401e30b38e9820",
+        "android_client_info": {
+          "package_name": "com.smartemergency.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB7elVKE20tpDDLTi62zRj0PB-O-uice54"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

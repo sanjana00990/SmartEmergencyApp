@@ -11,6 +11,11 @@ import android.util.Log
 import android.widget.Toast
 import androidx.core.app.ActivityCompat
 import com.google.android.gms.location.*
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import com.smartemergency.app.data.FirestoreManager
+import com.smartemergency.app.data.model.RiskEvent
 
 /**
  * IdleLocationMonitor
@@ -247,6 +252,21 @@ class IdleLocationMonitor(private val context: Context) {
             Log.w(TAG, "No emergency contacts saved – cannot send idle alert")
             Toast.makeText(context, "No emergency contacts configured!", Toast.LENGTH_SHORT).show()
             return
+        }
+
+        // Log to Firestore
+        val prefs = context.getSharedPreferences("smart_emergency_prefs", Context.MODE_PRIVATE)
+        val userId = prefs.getString("user_id", java.util.UUID.randomUUID().toString()) ?: "fallback_user"
+        prefs.edit().putString("user_id", userId).apply()
+        
+        CoroutineScope(Dispatchers.IO).launch {
+            val event = RiskEvent(
+                userId = userId,
+                reason = "User idle for 5+ min",
+                riskLevel = "high"
+            )
+            FirestoreManager.logRiskEvent(event)
+            FirestoreManager.createAlert(userId, "auto", location?.latitude ?: 0.0, location?.longitude ?: 0.0)
         }
 
         try {

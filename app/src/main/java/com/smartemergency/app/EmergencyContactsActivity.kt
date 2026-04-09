@@ -11,6 +11,7 @@ import com.google.android.material.textfield.TextInputEditText
 import com.smartemergency.app.ContactManager.Contact
 import com.smartemergency.app.adapter.ContactsAdapter
 import com.smartemergency.app.databinding.ActivityEmergencyContactsBinding
+import kotlinx.coroutines.launch
 
 class EmergencyContactsActivity : AppCompatActivity() {
 
@@ -59,12 +60,12 @@ class EmergencyContactsActivity : AppCompatActivity() {
     }
 
     private fun addSampleContacts() {
-        contactsList.add(Contact("Mom", "+91 98765 43210"))
-        contactsList.add(Contact("Dad", "+91 98765 43211"))
+        contactsList.add(Contact("Mom", "+91 87671 44904"))
+        contactsList.add(Contact("Dad", "+91 98226 81221"))
         contactsList.add(Contact("Best Friend", "+91 87654 32109"))
         contactsList.add(Contact("Shruti", "+91 75583 41221"))
 
-        ContactManager.saveContacts(this, contactsList)
+        persistContacts()
         adapter.notifyDataSetChanged()
         updateEmptyState()
     }
@@ -94,7 +95,7 @@ class EmergencyContactsActivity : AppCompatActivity() {
             }
 
             contactsList.add(Contact(name, phone))
-            ContactManager.saveContacts(this, contactsList)
+            persistContacts()
             adapter.notifyItemInserted(contactsList.size - 1)
             updateEmptyState()
             dialog.dismiss()
@@ -135,7 +136,7 @@ class EmergencyContactsActivity : AppCompatActivity() {
             }
 
             contactsList[position] = Contact(name, phone)
-            ContactManager.saveContacts(this, contactsList)
+            persistContacts()
             adapter.notifyItemChanged(position)
             dialog.dismiss()
             Toast.makeText(this, "$name updated", Toast.LENGTH_SHORT).show()
@@ -151,7 +152,7 @@ class EmergencyContactsActivity : AppCompatActivity() {
             .setMessage("Remove $name from emergency contacts?")
             .setPositiveButton("Delete") { _, _ ->
                 contactsList.removeAt(position)
-                ContactManager.saveContacts(this, contactsList)
+                persistContacts()
                 adapter.notifyItemRemoved(position)
                 updateEmptyState()
                 Toast.makeText(this, "$name removed", Toast.LENGTH_SHORT).show()
@@ -167,6 +168,34 @@ class EmergencyContactsActivity : AppCompatActivity() {
         } else {
             binding.layoutEmptyContacts.visibility = android.view.View.GONE
             binding.rvContacts.visibility = android.view.View.VISIBLE
+        }
+    }
+
+    private fun persistContacts() {
+        // 1. Save locally
+        ContactManager.saveContacts(this, contactsList)
+        
+        // 2. Sync to Firestore
+        val prefs = getSharedPreferences("smart_emergency_prefs", android.content.Context.MODE_PRIVATE)
+        var userId = prefs.getString("user_id", null)
+        if (userId == null) {
+            userId = java.util.UUID.randomUUID().toString()
+            prefs.edit().putString("user_id", userId).apply()
+        }
+
+        val efContacts = contactsList.map { 
+            com.smartemergency.app.data.model.EmergencyContact(it.name, it.phone)
+        }
+        val user = com.smartemergency.app.data.model.User(
+            userId = userId,
+            name = "My Device User", // Placeholder until profile feature is added
+            phone = "",
+            emergencyContacts = efContacts,
+            isActive = true
+        )
+        
+        kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.IO).launch {
+            com.smartemergency.app.data.FirestoreManager.saveUser(user)
         }
     }
 }

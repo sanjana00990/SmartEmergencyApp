@@ -1,10 +1,10 @@
 {
     "logs": [
         {
-            "outputFile": "com.smartemergency.app-mergeDebugResources-32:/values-port/values-port.xml",
+            "outputFile": "com.smartemergency.app-mergeDebugResources-34:/values-port/values-port.xml",
             "map": [
                 {
-                    "source": "/Users/shruti/.gradle/caches/transforms-3/8891375a1bc91bb710ffef89177105ad/transformed/appcompat-1.6.1/res/values-port/values-port.xml",
+                    "source": "/Users/shruti/.gradle/caches/transforms-3/f4f7dbbb317674cd9ca357fc7af55eff/transformed/appcompat-1.6.1/res/values-port/values-port.xml",
                     "from": {
                         "startLines": "2",
                         "startColumns": "4",

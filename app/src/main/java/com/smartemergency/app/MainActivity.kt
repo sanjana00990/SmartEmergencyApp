@@ -1,5 +1,7 @@
 package com.smartemergency.app
 
+import kotlinx.coroutines.launch
+
 import android.content.Intent
 import android.os.Bundle
 import android.os.CountDownTimer
@@ -308,16 +310,30 @@ class MainActivity : AppCompatActivity() {
                 if (location != null) {
                     val lat = location.latitude
                     val lon = location.longitude
+                    logAlertToFirestore(lat, lon)
                     val locationMsg = "$baseMessage My location: https://maps.google.com/?q=$lat,$lon"
                     sendSMS(locationMsg)
                 } else {
+                    logAlertToFirestore(0.0, 0.0)
                     sendSMS(baseMessage)
                 }
             }.addOnFailureListener {
+                logAlertToFirestore(0.0, 0.0)
                 sendSMS(baseMessage)
             }
         } else {
+            logAlertToFirestore(0.0, 0.0)
             sendSMS(baseMessage)
+        }
+    }
+
+    private fun logAlertToFirestore(lat: Double, lon: Double) {
+        val prefs = getSharedPreferences("smart_emergency_prefs", android.content.Context.MODE_PRIVATE)
+        val userId = prefs.getString("user_id", java.util.UUID.randomUUID().toString()) ?: "fallback_user"
+        prefs.edit().putString("user_id", userId).apply()
+        
+        kotlinx.coroutines.CoroutineScope(kotlinx.coroutines.Dispatchers.IO).launch {
+            com.smartemergency.app.data.FirestoreManager.createAlert(userId, "manual", lat, lon)
         }
     }
 
